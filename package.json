@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --force",
-    "build": "vite build && node scripts/prerender.js",
+    "build": "vite build && node scripts/prerender.js && node scripts/lay-new-website.js",
     "indexnow": "node scripts/indexnow.js",
     "preview": "vite preview"
   },
