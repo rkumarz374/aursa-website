@@ -13,7 +13,6 @@ const DIST = path.join(root, 'dist');
 const MAY_REPLACE = new Set(['404.html']);
 
 const PINTEREST = '<meta name="p:domain_verify" content="c4f4425347bec0738337f08433f10825">';
-const ICONS = '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">';
 
 // Old links such as /#/about and /?/about used to be understood by the old homepage.
 const OLD_LINKS = `<script>
@@ -53,7 +52,6 @@ for (const file of files) {
     let data = fs.readFileSync(path.join(SRC, file));
     if (file.endsWith('.html')) {
         let html = data.toString('utf8').replace(/(\b(?:href|src)=")([^"]*)"/g, (_, a, url) => `${a}${liveUrl(file, url)}"`);
-        html = replaceOnce(html, '<link rel="icon" type="image/svg+xml" href="/favicon.svg">', `<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n${ICONS}`, file);
         html = html.replaceAll('https://aursa.app/aursa-logo.svg', 'https://aursa.app/aursa-logo-square.png');
         if (file === 'index.html') html = replaceOnce(html, '<meta charset="utf-8">', `<meta charset="utf-8">\n${OLD_LINKS}\n${PINTEREST}`, file);
         data = html;
