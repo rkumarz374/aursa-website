@@ -54,6 +54,7 @@ for (const file of files) {
         let html = data.toString('utf8').replace(/(\b(?:href|src)=")([^"]*)"/g, (_, a, url) => `${a}${liveUrl(file, url)}"`);
         html = html.replaceAll('https://aursa.app/aursa-logo.svg', 'https://aursa.app/aursa-logo-square.png');
         if (file === 'index.html') html = replaceOnce(html, '<meta charset="utf-8">', `<meta charset="utf-8">\n${OLD_LINKS}\n${PINTEREST}`, file);
+        if (/href="(https:\/\/(www\.)?aursa\.app)?\/mirror\/?["?#]/.test(html)) throw new Error(`lay-new-website: ${file} links to /mirror. The website must not link to the web app.`);
         data = html;
         if (file !== 'index.html' && file !== '404.html') out = file.slice(0, -5) + '/index.html';
         pages++;

@@ -83,13 +83,6 @@ const PersonalStyleIntelligencePage = () => {
                         >
                             Explore AURSA Personal
                         </Link>
-                        <Link
-                            to="/mirror"
-                            onClick={() => trackEvent('personal_style_mirror_click')}
-                            className="px-8 py-4 border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-[0.25em] transition-all duration-200 rounded-xl"
-                        >
-                            Try AURSA
-                        </Link>
                     </motion.div>
                 </div>
             </section>
@@ -214,13 +207,6 @@ const PersonalStyleIntelligencePage = () => {
                             className="px-8 py-4 border border-[#D88A3D] bg-[#D88A3D] hover:bg-[#F0B67F] hover:border-[#F0B67F] text-[#0F0F13] text-xs font-bold uppercase tracking-[0.25em] transition-all duration-200 rounded-xl"
                         >
                             Explore AURSA Personal
-                        </Link>
-                        <Link
-                            to="/mirror"
-                            onClick={() => trackEvent('personal_style_mirror_click')}
-                            className="px-8 py-4 border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-[0.25em] transition-all duration-200 rounded-xl"
-                        >
-                            Try AURSA
                         </Link>
                     </div>
                 </div>

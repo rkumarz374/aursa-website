@@ -322,7 +322,6 @@ const routes = [
                 <p>YOUR AI STYLE MIRROR</p>
                 <h1>Does this actually work for me?</h1>
                 <p>AURSA gives you a private second opinion on your outfit when you're standing in front of the mirror and unsure.</p>
-                <a href="/mirror">Try AURSA</a>
                 <a href="#download-aursa">Download AURSA</a>
                 <p>Wear with Confidence.</p>
             </section>
@@ -394,7 +393,6 @@ const routes = [
                 <h1>Your style is more than what looks good in general.</h1>
                 <p>Personal Style Intelligence is about understanding what works for you — your preferences, context, choices, and the way you want to show up.</p>
                 <a href="/app">Explore AURSA Personal</a>
-                <a href="/mirror">Try AURSA</a>
             </section>
             <section>
                 <p>BEYOND TRENDS</p>
