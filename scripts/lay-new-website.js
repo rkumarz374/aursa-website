@@ -41,6 +41,11 @@ function liveUrl(page, url) {
     return '/' + p + rest;
 }
 
+// GitHub Pages serves /retail/ and redirects /retail to it, so tell search engines the final address.
+const ROUTES = files.filter(f => f.endsWith('.html') && f !== 'index.html' && f !== '404.html').map(f => f.slice(0, -5));
+const ROUTE_ADDRESS = new RegExp(`(https://aursa\\.app/(?:${ROUTES.join('|')}))(?=["#<])`, 'g');
+const finalAddresses = text => text.replace(ROUTE_ADDRESS, '$1/');
+
 function replaceOnce(html, from, to, page) {
     if (html.split(from).length !== 2) throw new Error(`lay-new-website: expected one "${from}" in ${page}`);
     return html.replace(from, () => to);
@@ -53,6 +58,7 @@ for (const file of files) {
     if (file.endsWith('.html')) {
         let html = data.toString('utf8').replace(/(\b(?:href|src)=")([^"]*)"/g, (_, a, url) => `${a}${liveUrl(file, url)}"`);
         html = html.replaceAll('https://aursa.app/aursa-logo.svg', 'https://aursa.app/aursa-logo-square.png');
+        html = finalAddresses(html);
         if (file === 'index.html') html = replaceOnce(html, '<meta charset="utf-8">', `<meta charset="utf-8">\n${OLD_LINKS}\n${PINTEREST}`, file);
         if (/href="(https:\/\/(www\.)?aursa\.app)?\/mirror\/?["?#]/.test(html)) throw new Error(`lay-new-website: ${file} links to /mirror. The website must not link to the web app.`);
         data = html;
@@ -67,4 +73,7 @@ for (const file of files) {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, data);
 }
+const sitemap = path.join(DIST, 'sitemap.xml');
+fs.writeFileSync(sitemap, finalAddresses(fs.readFileSync(sitemap, 'utf8')));
+
 console.log(`lay-new-website.js: laid ${pages} pages and ${files.length - pages} other files over dist/`);
